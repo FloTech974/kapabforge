@@ -1,0 +1,53 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ parent() }}Commentaires{% endblock %}
+
+{% block body %}
+  <section class="w-full mx-auto p-6">
+    <h1 class="text-3xl font-normal mb-5">Gestion des commentaires</h1>
+    {% include "admin/partials/flash.html.twig" %}
+    <div class="overflow-x-auto">
+      <table class="table table-zebra">
+        <thead>
+          <tr class="text-amber-500">
+            <th>Auteur</th>
+            <th>Formation</th>
+            <th>Note</th>
+            <th>Commentaire</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for comment in comments %}
+          <tr>
+            <td>
+              <div class="font-bold">{{ comment.user.firstName }} {{ comment.user.lastName }}</div>
+              <div class="text-sm opacity-50">{{ comment.createdAt|date('d/m/Y') }}</div>
+            </td>
+            <td>{{ comment.course.name|capitalize }}</td>
+            <td>{{ comment.rating }} / 5</td>
+            <td class="max-w-md">{{ comment.content|slice(0, 100) }}…</td>
+            <td>
+              {% if comment.isPublished %}
+                <span class="badge badge-success">Publié</span>
+              {% else %}
+                <span class="badge badge-warning">Masqué</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if comment.isPublished %}
+                <a href="{{ path('app_admin_viewcomment', {id: comment.id}) }}" class="btn btn-sm btn-warning btn-outline">Masquer</a>
+              {% else %}
+                <a href="{{ path('app_admin_viewcomment', {id: comment.id}) }}" class="btn btn-sm btn-success btn-outline">Afficher</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+            <tr><td colspan="6">Aucun commentaire.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
