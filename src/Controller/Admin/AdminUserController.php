@@ -5,6 +5,8 @@ namespace App\Controller\Admin;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -13,15 +15,13 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AdminUserController extends AbstractController
 {
     #[Route('/admin/users', name:'app_admin_users')]
-    public function users(UserRepository $repository): Response
+    public function users(UserRepository $repository, Request $request, PaginatorInterface $paginator): Response
     {
-        $users = $repository->findBy(
-                [],
-                ['createdAt' => 'DESC']
-            );
+        $users = $repository->findForPaginationFilter();
+        $pagination = $paginator->paginate($users, $request->query->getInt('page', 1), 10);
 
         return $this->render('admin/users/users.html.twig', [
-            'users' => $users,
+            'users' => $pagination,
         ]);
     }
 
