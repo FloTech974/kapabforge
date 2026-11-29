@@ -12,10 +12,10 @@
         <!-- head -->
         <thead>
           <tr class="text-amber-500">
-            <th>Nom</th>
-            <th>Niveau</th>
-            <th>Prix</th>
-            <th>Publié/Brouillon</th>
+            <th>{{ knp_pagination_sortable(courses, 'Nom ↑↓', 'c.name') }}</th>
+            <th>{{ knp_pagination_sortable(courses, 'Niveau ↑↓', 'l.name') }}</th>
+            <th>{{ knp_pagination_sortable(courses, 'Prix ↑↓', 'c.price') }}</th>
+            <th>{{ knp_pagination_sortable(courses, 'Publié/Brouillon ↑↓', 'c.isPublished') }}</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -64,6 +64,9 @@
           {% endfor %}
         </tbody>
       </table>
+      <div class="flex justify-center mt-6">
+        {{ knp_pagination_render(courses) }}
+      </div>
     </div>
   </section>
 {% endblock %}

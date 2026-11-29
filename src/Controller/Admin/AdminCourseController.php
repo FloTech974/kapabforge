@@ -9,6 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Course;
 use App\Form\CourseType;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
@@ -16,14 +17,13 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 final class AdminCourseController extends AbstractController
 {
     #[Route('/admin/courses', name: 'app_admin_courses')]
-    public function courses(CourseRepository $repository): Response
+    public function courses(CourseRepository $repository, Request $request, PaginatorInterface $paginator): Response
     {
-        $courses = $repository->findBy(
-            [],
-            ['createdAt' => 'DESC']
-        );
+        $courses = $repository->findForPaginationFilter();
+        $pagination = $paginator->paginate($courses, $request->query->getInt('page', 1), 10);
+
         return $this->render('admin/courses/courses.html.twig', [
-            'courses' => $courses,
+            'courses' => $pagination,
         ]);
     }
 

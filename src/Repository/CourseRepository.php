@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Course;
+use Doctrine\ORM\Query;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -30,5 +31,16 @@ class CourseRepository extends ServiceEntityRepository
            ->getQuery()
            ->getResult();
    }
+
+    public function findForPaginationFilter(): Query
+    {
+        return $this->createQueryBuilder('c')
+            ->leftJoin('c.category', 'cat')
+            ->addSelect('cat')
+            ->leftJoin('c.level', 'l')
+            ->addSelect('l')
+            ->orderBy('c.createdAt', 'DESC')
+            ->getQuery();
+    }
 
 }
