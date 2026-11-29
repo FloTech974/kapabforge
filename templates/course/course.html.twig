@@ -15,7 +15,7 @@
   </div>
 
   <h1 class="text-4xl font-bold mb-6">{{ course.name|capitalize }}</h1>
-
+  {% include 'partials/flash.html.twig' %}
   <div class="tabs tabs-lift">
 
     {# Onglet 1 : Formation #}
@@ -101,6 +101,40 @@
         </div>
       {% else %}
         <p>Aucun commentaire pour le moment.</p>
+      {% endif %}
+    </div>
+    {# Onglet 4 : Poster un commentaire #}
+    <input type="radio" name="course_tabs" class="tab" aria-label="Postez un commentaire" />
+    <div class="tab-content bg-base-100 border-base-300 p-6">
+      {% if not app.user %}
+        <p>
+          <a href="{{ path('app_login') }}" class="link link-primary">Connectez-vous</a>
+          pour laisser un avis sur cette formation.
+        </p>
+      {% elseif userComment %}
+        {% if userComment.isPublished %}
+          <div class="alert alert-info alert-soft">
+            <span>Vous avez déjà donné votre avis sur cette formation. Merci !</span>
+          </div>
+        {% else %}
+          <div class="alert alert-warning alert-soft">
+            <span>Votre commentaire a été masqué par un administrateur. Merci de le reformuler.</span>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="max-w-xl form-full">
+          {{ form_start(form) }}
+            {{ form_label(form.rating) }}
+            <div class="rating rating-lg mb-4">
+              {% for star in form.rating %}
+                {{ form_widget(star, {attr: {class: 'mask mask-star-2 bg-orange-400', 'aria-label': star.vars.label ~ ' étoile(s)'}}) }}
+              {% endfor %}
+            </div>
+            {{ form_errors(form.rating) }}
+            {{ form_widget(form) }}
+            <button class="btn btn-primary mt-4">Publier mon avis</button>
+          {{ form_end(form) }}
+        </div>
       {% endif %}
     </div>
   </div>
