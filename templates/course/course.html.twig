@@ -19,7 +19,7 @@
   <div class="tabs tabs-lift">
 
     {# Onglet 1 : Formation #}
-    <input type="radio" name="course_tabs" class="tab" aria-label="Formation" checked="checked" />
+    <input type="radio" name="course_tabs" class="tab" aria-label="Formation" checked="checked">
     <div class="tab-content bg-base-100 border-base-300 p-6">
       <div class="grid gap-8 md:grid-cols-2">
         <img src="{{ asset('images/courses/' ~ course.image|default('default.jpg')) }}"
@@ -52,7 +52,7 @@
     </div>
 
     {# Onglet 2 : Détail #}
-    <input type="radio" name="course_tabs" class="tab" aria-label="Détail" />
+    <input type="radio" name="course_tabs" class="tab" aria-label="Détail">
     <div class="tab-content bg-base-100 border-base-300 p-6">
 
       <h3 class="text-xl font-semibold mb-4">Description complète</h3>
@@ -65,7 +65,7 @@
       {% endif %}
     </div>
     {# Onglet 3 : Commentaires #}
-    <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires ({{ comments|length }})" />
+    <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires ({{ comments|length }})">
     <div class="tab-content bg-base-100 border-base-300 p-6">
 
       {% if comments is not empty %}
@@ -104,24 +104,19 @@
       {% endif %}
     </div>
     {# Onglet 4 : Poster un commentaire #}
-    <input type="radio" name="course_tabs" class="tab" aria-label="Postez un commentaire" />
+    <input type="radio" name="course_tabs" class="tab" aria-label="{{ userComment ? 'Mon avis' : 'Postez un commentaire' }}">
     <div class="tab-content bg-base-100 border-base-300 p-6">
       {% if not app.user %}
         <p>
           <a href="{{ path('app_login') }}" class="link link-primary">Connectez-vous</a>
           pour laisser un avis sur cette formation.
         </p>
-      {% elseif userComment %}
-        {% if userComment.isPublished %}
-          <div class="alert alert-info alert-soft">
-            <span>Vous avez déjà donné votre avis sur cette formation. Merci !</span>
-          </div>
-        {% else %}
-          <div class="alert alert-warning alert-soft">
-            <span>Votre commentaire a été masqué par un administrateur. Merci de le reformuler.</span>
+      {% else %}
+        {% if userComment and not userComment.isPublished %}
+          <div class="alert alert-warning alert-soft mb-4">
+            <span>Votre commentaire a été masqué par un administrateur. Merci de le reformuler ci-dessous.</span>
           </div>
         {% endif %}
-      {% else %}
         <div class="max-w-xl form-full">
           {{ form_start(form) }}
             {{ form_label(form.rating) }}
@@ -131,8 +126,9 @@
               {% endfor %}
             </div>
             {{ form_errors(form.rating) }}
+
             {{ form_widget(form) }}
-            <button class="btn btn-primary mt-4">Publier mon avis</button>
+            <button class="btn btn-primary mt-4">{{ userComment ? 'Modifier mon avis' : 'Publier mon avis' }}</button>
           {{ form_end(form) }}
         </div>
       {% endif %}

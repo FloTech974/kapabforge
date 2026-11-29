@@ -41,8 +41,13 @@ final class CourseController extends AbstractController
             ['createdAt' => 'DESC']
         );
 
-        // Formulaire pour poster un commentaire
-        $comment = new Comment();
+        $userComment = $commentRepository->findOneBy([
+            'course' => $course,
+            'user' => $this->getUser(),
+        ]);
+
+        // Formulaire pour nouveau commentaire ou modification 
+        $comment = $userComment ?? new Comment();
         $comment->setCourse($course);
         $comment->setUser($this->getUser());
         $form = $this->createForm(CommentType::class, $comment);
@@ -52,15 +57,10 @@ final class CourseController extends AbstractController
             $comment->setIsPublished(true);
             $manager->persist($comment);
             $manager->flush();
-            $this->addFlash('success', 'Merci, votre commentaire a été publié.');
+            $this->addFlash('success', $userComment ? 'Votre commentaire a été modifié.' : 'Merci, votre commentaire a été publié.');
 
             return $this->redirectToRoute('app_course', ['slug' => $course->getSlug()]);
         }
-
-        $userComment = $commentRepository->findOneBy([
-            'course' => $course,
-            'user' => $this->getUser(),
-        ]);
 
         return $this->render('course/course.html.twig', [
             'course' => $course,
