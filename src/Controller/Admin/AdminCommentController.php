@@ -29,7 +29,7 @@ final class AdminCommentController extends AbstractController
     {
         $comment->setIsPublished(!$comment->isPublished());
         $manager->flush();
-        $this->addFlash('info', $comment->isPublished() ? 'Le commentaire est maintenant visible.' : 'Le commentaire est maintenant masqué. L\'auteur sera invité à le reformuler.');
+        $this->addFlash('info', $comment->isPublished() ? 'Le commentaire est maintenant visible.' : 'Le commentaire est maintenant masqué.');
 
         return $this->redirectToRoute('app_admin_comments');
     }
