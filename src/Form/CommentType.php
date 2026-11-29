@@ -15,13 +15,13 @@ class CommentType extends AbstractType
     {
         $builder
             ->add('content', TextareaType::class, [
-                'label' => 'Votre commentaire',
+                'label' => 'Votre commentaire :',
                 'attr' => [
                     'rows' => 5,
                 ],
             ])
             ->add('rating', ChoiceType::class, [
-                'label' => 'Votre note',
+                'label' => 'Votre note :',
                 'choices' => [
                     '1' => 1,
                     '2' => 2,
