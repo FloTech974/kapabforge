@@ -9,21 +9,20 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\News;
 use App\Form\NewsType;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 final class AdminNewsController extends AbstractController
 {
     #[Route('/admin/news', name: 'app_admin_news')]
-    public function news(NewsRepository $repository): Response
+    public function news(NewsRepository $repository, Request $request, PaginatorInterface $paginator): Response
     {
-        $news = $repository->findBy(
-            [],
-            ['createdAt'=> 'DESC']
-        );
+        $news = $repository->findForPaginationFilter();
+        $pagination = $paginator->paginate($news, $request->query->getInt('page', 1), 10);
 
         return $this->render('admin/news/news.html.twig', [
-            'news' => $news,
+            'news' => $pagination,
         ]);
     }
 

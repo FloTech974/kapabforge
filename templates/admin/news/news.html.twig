@@ -12,8 +12,8 @@
         <!-- head -->
         <thead>
           <tr class="text-amber-500">
-            <th>Nom</th>
-            <th>Publié/Brouillon</th>
+            <th>{{ knp_pagination_sortable(news, 'Titre ↑↓', 'n.name') }}</th>
+            <th>{{ knp_pagination_sortable(news, 'Publié/Brouillon ↑↓', 'n.isPublished') }}</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -58,6 +58,9 @@
           {% endfor %}
         </tbody>
       </table>
+      <div class="flex justify-center mt-6">
+        {{ knp_pagination_render(news) }}
+      </div>
     </div>
   </section>
 {% endblock %}

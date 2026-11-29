@@ -24,4 +24,11 @@ class NewsRepository extends ServiceEntityRepository
             ->orderBy('n.createdAt', 'DESC')
             ->getQuery();
     }
+
+    public function findForPaginationFilter(): Query
+    {
+        return $this->createQueryBuilder('n')
+            ->orderBy('n.createdAt', 'DESC')
+            ->getQuery();
+    }
 }
