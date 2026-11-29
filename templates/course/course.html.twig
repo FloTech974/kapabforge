@@ -18,8 +18,8 @@
 
   <div class="tabs tabs-lift">
 
-    {# Onglet 1 : Profil #}
-    <input type="radio" name="course_tabs" class="tab" aria-label="Profil" checked="checked" />
+    {# Onglet 1 : Formation #}
+    <input type="radio" name="course_tabs" class="tab" aria-label="Formation" checked="checked" />
     <div class="tab-content bg-base-100 border-base-300 p-6">
       <div class="grid gap-8 md:grid-cols-2">
         <img src="{{ asset('images/courses/' ~ course.image|default('default.jpg')) }}"
@@ -28,7 +28,7 @@
 
         <div class="flex flex-col gap-4">
           <div class="flex flex-wrap gap-2">
-                        
+
             <span class="badge badge-primary my-0.5">{{ course.category.name }}</span>
             <div class="tooltip" data-tip="{{ course.level.prerequisites }}">
               <span class="badge badge-outline cursor-help">{{ course.level.name }}</span>
@@ -37,7 +37,7 @@
 
           <h3 class="text-xl font-semibold">Description</h3>
           <p>{{ course.shortDescription }}</p>
-                    
+
           <h3 class="text-xl font-semibold">Informations</h3>
           <ul class="space-y-1">
             <li><strong>Logiciel :</strong> {{ course.software }}</li>
@@ -54,7 +54,7 @@
     {# Onglet 2 : Détail #}
     <input type="radio" name="course_tabs" class="tab" aria-label="Détail" />
     <div class="tab-content bg-base-100 border-base-300 p-6">
-            
+
       <h3 class="text-xl font-semibold mb-4">Description complète</h3>
       <p class="whitespace-pre-line">{{ course.description }}</p>
 
@@ -62,6 +62,45 @@
         <a href="{{ asset('programs/' ~ course.program) }}" class="btn btn-outline mt-6" download>
           Télécharger le programme (PDF)
         </a>
+      {% endif %}
+    </div>
+    {# Onglet 3 : Commentaires #}
+    <input type="radio" name="course_tabs" class="tab" aria-label="Commentaires ({{ comments|length }})" />
+    <div class="tab-content bg-base-100 border-base-300 p-6">
+
+      {% if comments is not empty %}
+        {% set average = comments|reduce((total, comment) => total + comment.rating, 0) / comments|length %}
+
+        <div class="flex items-center gap-3 mb-6">
+          <div class="rating">
+            {% for i in 1..5 %}
+              <div class="mask mask-star-2 bg-orange-400" aria-label="{{ i }} étoile(s)" {% if i == average|round %}aria-current="true"{% endif %}></div>
+            {% endfor %}
+          </div>
+          <span class="text-lg font-semibold">{{ average|number_format(1, ',', ' ') }} / 5</span>
+          <span class="opacity-60">({{ comments|length }} avis)</span>
+        </div>
+
+        <div class="space-y-4">
+          {% for comment in comments %}
+            <div class="card bg-base-200">
+              <div class="card-body">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold">{{ comment.user.firstName }} {{ comment.user.lastName }}</span>
+                  <div class="rating rating-sm">
+                    {% for i in 1..5 %}
+                      <div class="mask mask-star-2 bg-orange-400" aria-label="{{ i }} étoile(s)" {% if i == comment.rating %}aria-current="true"{% endif %}></div>
+                    {% endfor %}
+                  </div>
+                </div>
+                <span class="text-sm opacity-60">{{ comment.createdAt|date('d/m/Y') }}</span>
+                <p>{{ comment.content }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>Aucun commentaire pour le moment.</p>
       {% endif %}
     </div>
   </div>

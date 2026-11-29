@@ -7,6 +7,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\CourseRepository;
 use App\Repository\CategoryRepository;
+use App\Repository\CommentRepository;
 
 final class CourseController extends AbstractController
 {
@@ -24,15 +25,21 @@ final class CourseController extends AbstractController
     }
 
     #[Route('/course/{slug}', name: 'app_course')]
-    public function course(string $slug, CourseRepository $repository): Response
+    public function course(string $slug, CourseRepository $repository, CommentRepository $commentRepository): Response
     {
         $course = $repository->findOneBy([
             'slug' => $slug,
             'isPublished' => true,
         ]);
 
+        $comments = $commentRepository->findBy(
+            ['course' => $course, 'isPublished' => true],
+            ['createdAt' => 'DESC']
+        );
+
         return $this->render('course/course.html.twig', [
             'course' => $course,
+            'comments' => $comments,
         ]);
     }
 
