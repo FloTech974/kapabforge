@@ -8,19 +8,19 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Comment;
 use App\Repository\CommentRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\HttpFoundation\Request;
 
 final class AdminCommentController extends AbstractController
 {
     #[Route('/admin/comments', name: 'app_admin_comments')]
-    public function comments(CommentRepository $repository): Response
+    public function comments(CommentRepository $repository, Request $request, PaginatorInterface $paginator): Response
     {
-        $comments = $repository->findBy(
-            [],
-            ['createdAt' => 'DESC']
-        );
+        $comments = $repository->findForPaginationFilter();
+        $pagination = $paginator->paginate($comments, $request->query->getInt('page', 1), 10);
 
         return $this->render('admin/comments/comments.html.twig', [
-            'comments' => $comments,
+            'comments' => $pagination,
         ]);
     }
 

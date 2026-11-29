@@ -10,11 +10,11 @@
       <table class="table table-zebra">
         <thead>
           <tr class="text-amber-500">
-            <th>Auteur</th>
-            <th>Formation</th>
-            <th>Note</th>
+            <th>{{ knp_pagination_sortable(comments, 'Auteur ↑↓', 'u.lastName') }}</th>
+            <th>{{ knp_pagination_sortable(comments, 'Formation ↑↓', 'c.name') }}</th>
+            <th>{{ knp_pagination_sortable(comments, 'Note ↑↓', 'cm.rating') }}</th>
             <th>Commentaire</th>
-            <th>Statut</th>
+            <th>{{ knp_pagination_sortable(comments, 'Statut ↑↓', 'cm.isPublished') }}</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -48,6 +48,9 @@
           {% endfor %}
         </tbody>
       </table>
+      <div class="flex justify-center mt-6">
+        {{ knp_pagination_render(comments) }}
+      </div>
     </div>
   </section>
 {% endblock %}
