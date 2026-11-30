@@ -13,7 +13,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
-// use Vich\UploaderBundle\Form\Type\VichImageType;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class RegistrationFormType extends AbstractType
 {
@@ -39,13 +39,14 @@ class RegistrationFormType extends AbstractType
                 'required' => false,
                 'placeholder' => 'Je préfère ne pas répondre',
             ])
-            // ->add('imageFile', VichImageType::class, [
-            //     'required' => false,
-            //     'allow_delete' => true,
-            //     "download_uri" => false,
-            //     'asset_helper' => true,
-            // ])
-
+            ->add('imageFile', VichImageType::class, [
+                'label' => 'Avatar',
+                'help' => 'Facultatif - Format JPG, PNG ou WebP.',
+                'required' => false,
+                'allow_delete' => true,
+                'download_uri' => false,
+                'asset_helper' => true,
+            ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'mapped' => false,
