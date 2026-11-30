@@ -22,3 +22,6 @@
 
 # Images envoyées par Vich (uploads)
 /public/images/
+
+# Executable Mailpit
+/bin/mailpit.exe
