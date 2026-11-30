@@ -9,7 +9,7 @@
     <h6 class="footer-title">KapabForge</h6>
     <a href="{{ path('app_home') }}" class="link link-hover">Accueil</a>
     <a href="{{ path('app_news') }}" class="link link-hover">Actualités</a>
-    <a href="#" class="link link-hover">Contact</a>
+    <a href="{{ path('app_contact') }}" class="link link-hover">Contact</a>
   </nav>
   <nav>
     <h6 class="footer-title">Mon compte</h6>
@@ -33,7 +33,7 @@
     {{ ux_icon('lucide:gamepad-2', { class: 'size-8' }) }}
     <p>
       <span class="font-bold">KapabForge</span>
-      <br />
+      <br>
       Apprends à créer tes propres jeux vidéo · © {{ "now"|date("Y") }}
     </p>
   </aside>
