@@ -17,19 +17,19 @@ class NewsType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom de l\'article',
+                'label' => 'Nom de l\'actualité',
             ])
             ->add('content', TextareaType::class, [
-                'label' => 'Contenu de l\'article',
+                'label' => 'Contenu de l\'actualité',
             ])
             ->add('imageFile', VichFileType::class, [
-                'label' => 'Image de l\'article',
+                'label' => 'Image de l\'actualité',
                 'required' => false,
                 'allow_delete' => false,
                 'download_uri' => false,
             ])
             ->add('isPublished', CheckboxType::class, [
-                'label' => 'Publier l\'article',
+                'label' => 'Publier l\'actualité',
                 'required' => false,
             ])
         ;

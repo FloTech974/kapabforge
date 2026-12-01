@@ -7,8 +7,11 @@ use Doctrine\DBAL\Types\Types;
 use Symfony\Component\HttpFoundation\File\File;
 use Doctrine\ORM\Mapping as ORM;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NewsRepository::class)]
+#[UniqueEntity(fields: 'name', message: 'Une actualité porte déjà ce nom.')]
 #[Vich\Uploadable]
 class News
 {
@@ -17,18 +20,27 @@ class News
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank]
+    #[Assert\Length(
+        min: 3,
+        max: 255,
+        minMessage: 'Le nom de l\'actualité doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le nom de l\'actualité ne peut pas dépasser {{ limit }} caractères.'
+    )]
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
     #[ORM\Column(length: 255, unique: true)] // Comme pour Course empeche les bugs d'affichages dans l'éventualité ou il y aurais un slug identique
     private ?string $slug = null;
 
+    #[Assert\NotBlank]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $content = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
 
+    #[Assert\Image(mimeTypes: ['image/jpeg', 'image/png', 'image/webp'])]
     #[Vich\UploadableField(mapping: 'news', fileNameProperty: 'image')]
     private ?File $imageFile = null;
 
