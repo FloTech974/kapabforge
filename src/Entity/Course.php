@@ -23,7 +23,12 @@ class Course
     private ?int $id = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(max: 255)]
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Le nom de la formation doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le nom de la formation ne peut pas dépasser {{ limit }} caractères.'
+    )]
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
@@ -31,7 +36,12 @@ class Course
     private ?string $slug = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(max: 255)]
+    #[Assert\Length(
+        min: 10,
+        max: 255,
+        minMessage: 'La description courte de la formation doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'La description courte de la formation ne peut pas dépasser {{ limit }} caractères.'
+    )]
     #[ORM\Column(length: 255)]
     private ?string $shortDescription = null;
 
@@ -40,22 +50,31 @@ class Course
     private ?string $description = null;
 
     #[Assert\NotBlank]
-    #[Assert\PositiveOrZero]
+    #[Assert\PositiveOrZero(
+        message: 'Le prix de la formation doit être supérieur ou égal à zéro.'
+    )]
     #[ORM\Column(type: Types::DECIMAL, precision: 6, scale: 2)]
     private ?string $price = null;
 
     #[Assert\NotBlank]
-    #[Assert\Positive]
+    #[Assert\Positive(
+        message: 'La durée de la formation doit être supérieure à zéro.'
+    )]
     #[ORM\Column]
     private ?int $duration = null;
 
     #[Assert\NotBlank]
-    #[Assert\Positive]
+    #[Assert\Positive(
+        message: 'Le nombre de leçons de la formation doit être supérieur à zéro.'
+    )]
     #[ORM\Column]
     private ?int $lessonCount = null;
 
     #[Assert\NotBlank]
-    #[Assert\Length(max: 100)]
+    #[Assert\Length(
+        max: 100,
+        maxMessage: 'Le logiciel utilisé dans la formation ne peut pas dépasser {{ limit }} caractères.'
+    )]
     #[ORM\Column(length: 100)]
     private ?string $software = null;
 
