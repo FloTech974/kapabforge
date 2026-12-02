@@ -11,6 +11,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use App\Form\RegistrationFormType;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class AdminUserController extends AbstractController
 {
@@ -68,5 +70,34 @@ final class AdminUserController extends AbstractController
         $this->addFlash('success', 'Le rôle a été modifié');
 
         return $this->redirectToRoute('app_admin_users');
+    }
+
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route('/admin/users/newuser', name:'app_admin_newuser')]
+    public function newUser(Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $manager): Response
+    {
+        $user = new User();
+        $form = $this->createForm(RegistrationFormType::class, $user);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            $plainPassword = $form->get('plainPassword')->getData();
+
+            $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword))
+                ->setIsDisabled(false)
+                ->setCreatedAt(new \DateTimeImmutable())
+                ->setUpdatedAt(new \DateTimeImmutable())
+                ->setRoles(['ROLE_USER']);
+
+            $manager->persist($user);
+            $manager->flush();
+            $this->addFlash('success', 'L\'utilisateur a été créé avec succès.');
+
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('admin/users/newuser.html.twig', [
+            'form' => $form,
+        ]);
     }
 }
